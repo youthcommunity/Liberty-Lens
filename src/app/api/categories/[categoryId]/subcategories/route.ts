@@ -10,7 +10,6 @@ export async function GET(
     const subcategories = await prisma.subcategory.findMany({
       where: {
         categoryId: categoryId,
-        isActive: true
       },
       include: {
         category: true,
