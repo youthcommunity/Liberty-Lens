@@ -9,6 +9,7 @@ interface Post {
   id: string
   title: string
   slug: string
+  content: any
   excerpt: string | null
   coverImage: string | null
   publishedAt: string
