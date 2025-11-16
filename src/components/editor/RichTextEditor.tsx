@@ -59,16 +59,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
     }
   }
 
-  const addTable = () => {
-    if (editor) {
-      editor
-        .chain()
-        .focus()
-        .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
-        .run()
-    }
-  }
-
+  
   if (!editor) {
     return null
   }
