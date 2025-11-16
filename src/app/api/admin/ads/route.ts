@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
       name: name.trim(),
       imageUrl: imageUrl.trim(),
       redirectUrl: redirectUrl.trim(),
-      position: position as const,
+      position: position as 'HEADER' | 'SIDEBAR' | 'FOOTER' | 'INLINE',
       isActive: Boolean(isActive),
       startDate: new Date(startDate).toISOString(),
       endDate: endDate ? new Date(endDate).toISOString() : null,
