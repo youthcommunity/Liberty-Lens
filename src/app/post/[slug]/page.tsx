@@ -47,7 +47,7 @@ interface Comment {
 
 export default function PostPage() {
   const params = useParams()
-  const slug = params.slug as slug
+  const slug = params.slug as string
   const router = useRouter()
 
   const [post, setPost] = useState<Post | null>(null)
