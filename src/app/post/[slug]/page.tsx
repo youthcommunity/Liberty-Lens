@@ -375,41 +375,6 @@ export default function PostPage() {
         }
       ])
 
-      // Simulate comments
-      setComments([
-        {
-          id: '1',
-          content: 'Excellent analysis of the current privacy landscape. The section on legal frameworks particularly resonated with me.',
-          createdAt: '2024-01-16T15:30:00Z',
-          user: {
-            name: 'Alex Thompson',
-            avatarUrl: null
-          },
-          replies: [
-            {
-              id: '2',
-              content: 'I agree! The legal gap between technology and privacy law is becoming increasingly problematic.',
-              createdAt: '2024-01-16T16:45:00Z',
-              user: {
-                name: 'Jordan Lee',
-                avatarUrl: null
-              },
-              replies: []
-            }
-          ]
-        },
-        {
-          id: '3',
-          content: 'Great article. I particularly appreciated the practical strategies section. These are actionable steps people can take.',
-          createdAt: '2024-01-17T11:20:00Z',
-          user: {
-            name: 'Casey Morgan',
-            avatarUrl: null
-          },
-          replies: []
-        }
-      ])
-
       setLoading(false)
     } catch (error) {
       console.error('Error fetching post:', error)
