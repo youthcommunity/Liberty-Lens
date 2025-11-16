@@ -154,14 +154,7 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
           <ImageIcon className="h-4 w-4" />
         </button>
 
-        <button
-          onClick={addTable}
-          className="p-2 rounded hover:bg-gray-200"
-          title="Add Table"
-        >
-          <TableIcon className="h-4 w-4" />
-        </button>
-
+        
         <div className="w-px bg-gray-300 mx-1" />
 
         <button
