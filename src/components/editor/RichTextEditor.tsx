@@ -17,7 +17,9 @@ import {
   Image as ImageIcon,
   Undo,
   Redo,
+  Upload,
 } from 'lucide-react'
+import MediaLibrary from '../admin/MediaLibrary'
 
 interface RichTextEditorProps {
   content: string
