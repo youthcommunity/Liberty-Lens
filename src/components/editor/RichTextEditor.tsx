@@ -158,9 +158,17 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
         <button
           onClick={() => setIsImageDialogOpen(true)}
           className="p-2 rounded hover:bg-gray-200"
-          title="Add Image"
+          title="Add Image via URL"
         >
           <ImageIcon className="h-4 w-4" />
+        </button>
+
+        <button
+          onClick={() => setIsMediaLibraryOpen(true)}
+          className="p-2 rounded hover:bg-gray-200"
+          title="Upload from Media Library"
+        >
+          <Upload className="h-4 w-4" />
         </button>
 
         
