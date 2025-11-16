@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(true)
   const router = useRouter()
 
-  useState(() => {
+  useEffect(() => {
     // Check if user is already logged in
     getSession().then(session => {
       if (session) {
