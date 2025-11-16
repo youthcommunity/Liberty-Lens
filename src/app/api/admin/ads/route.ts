@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { v4 as uuidv4 } from 'uuid'
 
+type Advertisement = {
+  id: string
+  name: string
+  imageUrl: string
+  redirectUrl: string
+  position: 'HEADER' | 'SIDEBAR' | 'FOOTER' | 'INLINE'
+  isActive: boolean
+  startDate: string
+  endDate: string | null
+  clickCount: number
+  viewCount: number
+  createdAt: string
+}
+
 // Mock ads data - in a real app, this would come from the database
 let mockAds = [
   {
