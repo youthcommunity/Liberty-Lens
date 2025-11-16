@@ -252,6 +252,13 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
           </div>
         </div>
       )}
+
+      {/* Media Library */}
+      <MediaLibrary
+        isOpen={isMediaLibraryOpen}
+        onClose={() => setIsMediaLibraryOpen(false)}
+        onSelectFile={handleMediaSelect}
+      />
     </div>
   )
 }
