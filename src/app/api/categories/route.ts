@@ -6,10 +6,8 @@ import { authOptions } from '@/lib/auth'
 export async function GET() {
   try {
     const categories = await prisma.category.findMany({
-      where: { isActive: true },
       include: {
         subcategories: {
-          where: { isActive: true },
           orderBy: { orderIndex: 'asc' }
         },
         _count: {
