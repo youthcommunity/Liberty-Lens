@@ -16,7 +16,7 @@ const postSchema = z.object({
   categoryId: z.string().min(1, 'Category is required'),
   subcategoryId: z.string().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED']),
-  featured: z.boolean().default(false),
+  featured: z.boolean(),
   metaTitle: z.string().optional(),
   metaDescription: z.string().optional(),
 })
