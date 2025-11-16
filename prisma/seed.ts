@@ -54,10 +54,11 @@ async function main() {
 
   // Seed categories and subcategories
   for (const categoryData of categories) {
+    const { subcategories, ...categoryFields } = categoryData
     const category = await prisma.category.upsert({
       where: { slug: categoryData.slug },
-      update: categoryData,
-      create: categoryData,
+      update: categoryFields,
+      create: categoryFields,
     })
 
     console.log(`✅ Created/Updated category: ${category.name}`)
