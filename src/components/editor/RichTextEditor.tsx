@@ -29,6 +29,7 @@ interface RichTextEditorProps {
 
 export default function RichTextEditor({ content, onChange, placeholder }: RichTextEditorProps) {
   const [isImageDialogOpen, setIsImageDialogOpen] = useState(false)
+  const [isMediaLibraryOpen, setIsMediaLibraryOpen] = useState(false)
   const [imageUrl, setImageUrl] = useState('')
   const [imageAlt, setImageAlt] = useState('')
 
