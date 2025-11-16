@@ -470,14 +470,42 @@ export default function PostPage() {
             </p>
           )
         case 'heading':
-          const Tag = `h${node.attrs.level}` as keyof JSX.IntrinsicElements
-          return (
-            <Tag key={index} className={`mb-4 font-bold text-gray-900 ${node.attrs.level === 2 ? 'text-2xl' : node.attrs.level === 3 ? 'text-xl' : 'text-lg'}`}>
-              {node.content?.map((textNode: any, textIndex: number) => (
-                <span key={textIndex}>{textNode.text}</span>
-              ))}
-            </Tag>
-          )
+          const level = node.attrs.level
+          const className = `mb-4 font-bold text-gray-900 ${level === 2 ? 'text-2xl' : level === 3 ? 'text-xl' : 'text-lg'}`
+
+          if (level === 1) {
+            return (
+              <h1 key={index} className={className}>
+                {node.content?.map((textNode: any, textIndex: number) => (
+                  <span key={textIndex}>{textNode.text}</span>
+                ))}
+              </h1>
+            )
+          } else if (level === 2) {
+            return (
+              <h2 key={index} className={className}>
+                {node.content?.map((textNode: any, textIndex: number) => (
+                  <span key={textIndex}>{textNode.text}</span>
+                ))}
+              </h2>
+            )
+          } else if (level === 3) {
+            return (
+              <h3 key={index} className={className}>
+                {node.content?.map((textNode: any, textIndex: number) => (
+                  <span key={textIndex}>{textNode.text}</span>
+                ))}
+              </h3>
+            )
+          } else {
+            return (
+              <h4 key={index} className={className}>
+                {node.content?.map((textNode: any, textIndex: number) => (
+                  <span key={textIndex}>{textNode.text}</span>
+                ))}
+              </h4>
+            )
+          }
         case 'bulletList':
           return (
             <ul key={index} className="list-disc list-inside mb-4 space-y-2 text-gray-700">
