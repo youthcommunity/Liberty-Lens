@@ -16,7 +16,7 @@ type Advertisement = {
 }
 
 // Mock ads data - in a real app, this would come from the database
-let mockAds = [
+let mockAds: Advertisement[] = [
   {
     id: '1',
     name: 'Liberty Tech Sponsor',
