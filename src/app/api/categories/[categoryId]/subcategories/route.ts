@@ -3,12 +3,13 @@ import { prisma } from '@/lib/prisma'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { categoryId: string } }
+  { params }: { params: Promise<{ categoryId: string }> }
 ) {
   try {
+    const { categoryId } = await params
     const subcategories = await prisma.subcategory.findMany({
       where: {
-        categoryId: params.categoryId,
+        categoryId: categoryId,
         isActive: true
       },
       include: {
