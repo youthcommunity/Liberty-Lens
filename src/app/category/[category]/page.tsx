@@ -53,7 +53,7 @@ export default function SubcategoryPage() {
   const params = useParams()
   const router = useRouter()
   const categorySlug = params.category as string
-  const subcategorySlug = params.subcategory as string
+  const subcategorySlug = params.category as string
 
   const [subcategory, setSubcategory] = useState<Subcategory | null>(null)
   const [posts, setPosts] = useState<Post[]>([])
