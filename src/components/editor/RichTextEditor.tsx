@@ -62,6 +62,12 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
     }
   }
 
+  const handleMediaSelect = (file: any) => {
+    if (editor && file.url) {
+      editor.chain().focus().setImage({ src: file.url, alt: file.altText || file.originalName }).run()
+    }
+  }
+
   
   if (!editor) {
     return null
