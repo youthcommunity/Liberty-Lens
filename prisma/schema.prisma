@@ -1,15 +1,213 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+// User model for authentication and user management
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  passwordHash      String    @map("password_hash")
+  name              String
+  bio               String?
+  avatarUrl         String?   @map("avatar_url")
+  role              UserRole  @default(USER)
+  isPublicProfile   Boolean   @default(true) @map("is_public_profile")
+  websiteUrl        String?   @map("website_url")
+  socialLinks       Json?     @map("social_links")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  lastLogin         DateTime? @map("last_login")
+
+  // Relations
+  posts             Post[]
+  media             Media[]
+  comments          Comment[]
+  donations         Donation[]
+
+  @@map("users")
+}
+
+// Enum for user roles
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+  USER
+}
+
+// Category model for blog post categorization
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  color       String    // Hex color for UI
+  icon        String?
+  orderIndex  Int       @map("order_index")
+  isActive    Boolean   @default(true) @map("is_active")
+
+  // Relations
+  posts       Post[]
+  subcategories Subcategory[]
+
+  @@map("categories")
+}
+
+// Subcategory model for more specific categorization
+model Subcategory {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  categoryId  String    @map("category_id")
+  orderIndex  Int       @map("order_index")
+
+  // Relations
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  posts       Post[]
+
+  @@map("subcategories")
+}
+
+// Post model for blog posts
+model Post {
+  id            String      @id @default(uuid())
+  title         String
+  slug          String      @unique
+  content       Json        // Rich text content
+  excerpt       String?
+  coverImage    String?     @map("cover_image")
+  status        PostStatus  @default(DRAFT)
+  publishedAt   DateTime?   @map("published_at")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  authorId      String      @map("author_id")
+  categoryId    String      @map("category_id")
+  subcategoryId String?     @map("subcategory_id")
+  viewCount     Int         @default(0) @map("view_count")
+  featured      Boolean     @default(false)
+
+  // SEO fields
+  metaTitle     String?     @map("meta_title")
+  metaDescription String?   @map("meta_description")
+  ogImage       String?     @map("og_image")
+
+  // Relations
+  author        User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subcategory   Subcategory? @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  comments      Comment[]
+
+  @@map("posts")
+}
+
+// Enum for post status
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// Media model for file uploads
+model Media {
+  id            String    @id @default(uuid())
+  filename      String
+  originalName  String    @map("original_name")
+  mimeType      String    @map("mime_type")
+  size          Int
+  url           String
+  altText       String?   @map("alt_text")
+  uploadedBy    String    @map("uploaded_by")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  uploader      User      @relation(fields: [uploadedBy], references: [id], onDelete: Cascade)
+
+  @@map("media")
+}
+
+// Advertisement model for ad management
+model Advertisement {
+  id          String            @id @default(uuid())
+  name        String
+  imageUrl    String            @map("image_url")
+  redirectUrl String            @map("redirect_url")
+  position    AdPosition
+  isActive    Boolean           @default(true) @map("is_active")
+  startDate   DateTime          @map("start_date")
+  endDate     DateTime?         @map("end_date")
+  clickCount  Int               @default(0) @map("click_count")
+  viewCount   Int               @default(0) @map("view_count")
+  createdAt   DateTime          @default(now()) @map("created_at")
+
+  @@map("advertisements")
+}
+
+// Enum for advertisement positions
+enum AdPosition {
+  HEADER
+  SIDEBAR
+  FOOTER
+  INLINE
+}
+
+// Donation model for tracking donations
+model Donation {
+  id                     String            @id @default(uuid())
+  amount                 Decimal           @db.Decimal(10, 2)
+  currency               String            @default("USD")
+  stripePaymentIntentId  String            @unique @map("stripe_payment_intent_id")
+  donorName              String?           @map("donor_name")
+  donorEmail             String?           @map("donor_email")
+  message                String?
+  status                 DonationStatus    @default(PENDING)
+  createdAt              DateTime          @default(now()) @map("created_at")
+
+  // Relations
+  donor                  User?             @relation(fields: [donorEmail], references: [email], onDelete: SetNull)
+
+  @@map("donations")
+}
+
+// Enum for donation status
+enum DonationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+// Comment model for user comments on posts
+model Comment {
+  id        String        @id @default(uuid())
+  content   String
+  postId    String        @map("post_id")
+  userId    String?       @map("user_id")
+  parentId  String?       @map("parent_id")
+  status    CommentStatus @default(PENDING)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  post      Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  parent    Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]     @relation("CommentReplies")
+
+  @@map("comments")
+}
+
+// Enum for comment status
+enum CommentStatus {
+  APPROVED
+  PENDING
+  REJECTED
 }
