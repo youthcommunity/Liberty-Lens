@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Calendar, Clock, User, ArrowLeft, Heart, Share2, Bookmark, MessageCircle, Eye } from 'lucide-react'
-import CommentSystem from '../../components/comments/CommentSystem'
+import CommentSystem from '../../../components/comments/CommentSystem'
 
 interface Post {
   id: string
