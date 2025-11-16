@@ -3,12 +3,6 @@
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
-import Table from '@tiptap/extension-table'
-import TableRow from '@tiptap/extension-table-row'
-import TableHeader from '@tiptap/extension-table-header'
-import TableCell from '@tiptap/extension-table-cell'
-import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight'
-import { createLowlight } from 'lowlight'
 import { useState } from 'react'
 import {
   Bold,
@@ -21,24 +15,9 @@ import {
   Heading2,
   Heading3,
   Image as ImageIcon,
-  Table as TableIcon,
   Undo,
   Redo,
 } from 'lucide-react'
-
-// Import languages for syntax highlighting
-import javascript from 'highlight.js/lib/languages/javascript'
-import typescript from 'highlight.js/lib/languages/typescript'
-import python from 'highlight.js/lib/languages/python'
-import css from 'highlight.js/lib/languages/css'
-import html from 'highlight.js/lib/languages/html'
-
-const lowlight = createLowlight()
-lowlight.register('javascript', javascript)
-lowlight.register('typescript', typescript)
-lowlight.register('python', python)
-lowlight.register('css', css)
-lowlight.register('html', html)
 
 interface RichTextEditorProps {
   content: string
