@@ -35,16 +35,6 @@ interface Post {
   metaDescription?: string | null
 }
 
-interface Comment {
-  id: string
-  content: string
-  createdAt: string
-  user: {
-    name: string
-    avatarUrl: string | null
-  } | null
-  replies: Comment[]
-}
 
 export default function PostPage() {
   const params = useParams()
